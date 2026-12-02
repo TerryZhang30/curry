@@ -1,142 +1,83 @@
-window.HELP_IMPROVE_VIDEOJS = false;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const visibleVideos = new Set();
+const viewer = document.querySelector(".media-viewer");
+const player = viewer.querySelector("video");
+const image = viewer.querySelector("img");
+const stage = viewer.querySelector(".viewer-stage");
+const zoom = viewer.querySelector(".viewer-zoom");
+const download = viewer.querySelector(".viewer-download");
+let sourceVideo;
 
-// More Works Dropdown Functionality
-function toggleMoreWorks() {
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (dropdown.classList.contains('show')) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
+function updatePlayback(video) {
+  if (visibleVideos.has(video) && !viewer.open && !reducedMotion.matches && !document.hidden) {
+    video.play().catch(() => {
+      // The enlarged player provides manual controls when autoplay is blocked.
+    });
+  } else {
+    video.pause();
+  }
+}
+
+const observer = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) visibleVideos.add(target);
+    else visibleVideos.delete(target);
+    updatePlayback(target);
+  }
+});
+
+document.querySelectorAll(".video-grid video").forEach(video => observer.observe(video));
+document.addEventListener("visibilitychange", () => visibleVideos.forEach(updatePlayback));
+reducedMotion.addEventListener("change", () => visibleVideos.forEach(updatePlayback));
+
+document.querySelectorAll(".media-preview").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+    event.preventDefault();
+    sourceVideo = link.querySelector("video");
+    const title = link.closest(".task-group")?.querySelector("h4")
+      || link.closest("figure")?.querySelector("figcaption")
+      || document.getElementById("framework-title");
+    document.getElementById("viewer-title").textContent = title.textContent;
+    download.href = link.href;
+    player.hidden = !sourceVideo;
+    image.hidden = Boolean(sourceVideo);
+    zoom.hidden = Boolean(sourceVideo);
+    viewer.showModal();
+    visibleVideos.forEach(updatePlayback);
+    if (sourceVideo) {
+      player.src = link.href;
+      player.currentTime = sourceVideo.currentTime;
+      player.setAttribute("aria-label", title.textContent);
+      player.play().catch(() => {}); // Native play controls remain available.
     } else {
-        dropdown.classList.add('show');
-        button.classList.add('active');
+      image.alt = link.querySelector("img").alt;
+      image.src = link.href;
     }
-}
-
-// Close dropdown when clicking outside
-document.addEventListener('click', function(event) {
-    const container = document.querySelector('.more-works-container');
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (container && !container.contains(event.target)) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
+  });
 });
 
-// Close dropdown on escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        const dropdown = document.getElementById('moreWorksDropdown');
-        const button = document.querySelector('.more-works-btn');
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
+function toggleZoom() {
+  const enlarged = stage.classList.toggle("is-zoomed");
+  zoom.textContent = enlarged ? "Fit image" : "Zoom in";
+}
+zoom.addEventListener("click", toggleZoom);
+image.addEventListener("click", toggleZoom);
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) viewer.close();
 });
-
-// Copy BibTeX to clipboard
-function copyBibTeX() {
-    const bibtexElement = document.getElementById('bibtex-code');
-    const button = document.querySelector('.copy-bibtex-btn');
-    const copyText = button.querySelector('.copy-text');
-    
-    if (bibtexElement) {
-        navigator.clipboard.writeText(bibtexElement.textContent).then(function() {
-            // Success feedback
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        }).catch(function(err) {
-            console.error('Failed to copy: ', err);
-            // Fallback for older browsers
-            const textArea = document.createElement('textarea');
-            textArea.value = bibtexElement.textContent;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-            
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        });
-    }
-}
-
-// Scroll to top functionality
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-// Show/hide scroll to top button
-window.addEventListener('scroll', function() {
-    const scrollButton = document.querySelector('.scroll-to-top');
-    if (window.pageYOffset > 300) {
-        scrollButton.classList.add('visible');
-    } else {
-        scrollButton.classList.remove('visible');
-    }
+viewer.addEventListener("close", () => {
+  if (sourceVideo) {
+    player.pause();
+    if (player.readyState >= HTMLMediaElement.HAVE_METADATA) sourceVideo.currentTime = player.currentTime;
+    player.removeAttribute("src");
+    player.load();
+    sourceVideo = null;
+  } else {
+    image.removeAttribute("src");
+    stage.classList.remove("is-zoomed");
+    zoom.textContent = "Zoom in";
+    stage.scrollTo(0, 0);
+  }
+  visibleVideos.forEach(updatePlayback);
 });
-
-// Video carousel autoplay when in view
-function setupVideoCarouselAutoplay() {
-    const carouselVideos = document.querySelectorAll('.results-carousel video');
-    
-    if (carouselVideos.length === 0) return;
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const video = entry.target;
-            if (entry.isIntersecting) {
-                // Video is in view, play it
-                video.play().catch(e => {
-                    // Autoplay failed, probably due to browser policy
-                    console.log('Autoplay prevented:', e);
-                });
-            } else {
-                // Video is out of view, pause it
-                video.pause();
-            }
-        });
-    }, {
-        threshold: 0.5 // Trigger when 50% of the video is visible
-    });
-    
-    carouselVideos.forEach(video => {
-        observer.observe(video);
-    });
-}
-
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
-
-    var options = {
-		slidesToScroll: 1,
-		slidesToShow: 1,
-		loop: true,
-		infinite: true,
-		autoplay: true,
-		autoplaySpeed: 5000,
-    }
-
-	// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-	
-    bulmaSlider.attach();
-    
-    // Setup video autoplay for carousel
-    setupVideoCarouselAutoplay();
-
-})
