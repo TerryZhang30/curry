@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CURRY | Vision-Conditioned Residual Learning for Whole-Body Loco-Manipulation</title>
+  <title>CURRY | Vision-Conditioned Residual Learning for Agile Whole-Body Loco-Manipulation</title>
   <meta name="description" content="CURRY learns visual corrections to a humanoid motion policy from egocentric depth. Watch simulated basketball skills and explore the three-stage training framework.">
   <meta name="author" content="Zhixing Zhang, Yinhuai Wang, Zixuan Zhuang, Yansong Zhang, Qihan Zhao, Jiayang He, Koukou Luo, Ping Tan">
-  <meta name="citation_title" content="CURRY: A Vision-Conditioned Residual Learning Framework for Whole-Body Loco-Manipulation">
+  <meta name="citation_title" content="CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation">
   <meta name="citation_author" content="Zhixing Zhang">
   <meta name="citation_author_institution" content="The Hong Kong University of Science and Technology">
   <meta name="citation_author" content="Yinhuai Wang">
@@ -36,7 +36,7 @@
       <div class="wrap">
         <h1 id="paper-title">
           <span class="wordmark"><img class="basketball" src="static/images/curry-mark.svg" width="48" height="48" alt="">CURRY</span>
-          <span class="paper-title">A Vision-Conditioned Residual Learning Framework for <span class="term">Whole-Body</span> <span class="term">Loco-Manipulation</span></span>
+          <span class="paper-title">A Vision-Conditioned Residual Learning Framework for Agile <span class="term">Whole-Body</span> <span class="term">Loco-Manipulation</span></span>
         </h1>
         <p class="authors">
           <span>Zhixing Zhang<sup>*</sup>,</span>
@@ -151,7 +151,7 @@
     <section class="wrap abstract-section" id="abstract" aria-labelledby="abstract-title">
       <div class="abstract-copy">
         <h2 id="abstract-title">Abstract</h2>
-        <p>Humanoid loco-manipulation requires tightly coupling egocentric perception with balance-critical whole-body control. Existing approaches often learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation, or compress visual feedback into low-frequency motion commands that may respond slowly during dynamic interactions. To address these limitations, we present <strong>CURRY</strong>: a vision-<strong>C</strong>onditioned resid<strong>U</strong>al lea<strong>R</strong>ning f<strong>R</strong>amework for whole-bod<strong>Y</strong> loco-manipulation. It preserves a stable proprioceptive base policy and learns only the vision-dependent action corrections required for interaction.</p>
+        <p>Agile whole-body loco-manipulation requires a humanoid robot to use egocentric perception to time contact with objects while maintaining balance. Existing approaches often learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation, or compress visual feedback into low-frequency motion commands that may respond slowly during dynamic interactions. To address these limitations, we present <strong>CURRY</strong>: a vision-<strong>C</strong>onditioned resid<strong>U</strong>al lea<strong>R</strong>ning f<strong>R</strong>amework for agile whole-bod<strong>Y</strong> loco-manipulation. It preserves a stable proprioceptive base policy and learns only the vision-dependent action corrections required for interaction.</p>
         <p>Our framework follows three stages. First, an object-free base policy is trained to track reference whole-body motions. Second, an object-aware teacher policy learns interaction skills using privileged object states. Third, the two policies are queried at matched teacher-visited states, and their action discrepancy is used to supervise a residual policy through behavior-cloning. The residual policy predicts action corrections from proprioception and egocentric depth observations.</p>
         <p>The proposed framework is evaluated on pick-and-place, catch-and-throw, and single-hand dribbling tasks. We evaluate all three tasks in simulation and successfully deploy pick-and-place and catch-and-throw on a real Unitree G1 humanoid. Experimental results demonstrate that our framework enables a control frequency at 50 Hz using 224×224 depth observations, allowing it to handle diverse and highly dynamic tasks. It further outperforms strong baselines, achieving higher task success rates and greater training efficiency.</p>
       </div>
