@@ -41,6 +41,8 @@ footer a:hover { color: var(--accent-ink); }
 .authors, .affiliation, .author-notes { font-size: clamp(1.12rem, 1.9vw, 1.45rem); text-wrap: balance; }
 .authors { max-width: 35em; margin: 1.1rem auto .35rem; color: #08767b; font-weight: 600; line-height: 1.55; }
 .authors span { white-space: nowrap; }
+.authors a { text-decoration: none; }
+.authors a:is(:hover, :focus-visible) { text-decoration: underline; }
 .authors sup { font-size: .82em; color: var(--subtle); line-height: 0; }
 .affiliation, .author-notes { color: var(--subtle); line-height: 1.4; }
 .author-notes { margin-top: .3rem; }

@@ -59,7 +59,7 @@ document.querySelectorAll(".media-preview").forEach(link => {
 
 function toggleZoom() {
   const enlarged = stage.classList.toggle("is-zoomed");
-  zoom.textContent = enlarged ? "Fit image" : "Zoom in";
+  zoom.textContent = enlarged ? "Fit Image" : "Zoom In";
 }
 zoom.addEventListener("click", toggleZoom);
 image.addEventListener("click", toggleZoom);
@@ -76,7 +76,7 @@ viewer.addEventListener("close", () => {
   } else {
     image.removeAttribute("src");
     stage.classList.remove("is-zoomed");
-    zoom.textContent = "Zoom in";
+    zoom.textContent = "Zoom In";
     stage.scrollTo(0, 0);
   }
   visibleVideos.forEach(updatePlayback);
