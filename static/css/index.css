@@ -65,7 +65,7 @@ footer a:hover { color: var(--accent-ink); }
 .task-group h4 { margin-bottom: clamp(1rem, 2vw, 1.7rem); font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.2; letter-spacing: -.035em; text-align: center; }
 .task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
 .catch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.dribble-grid { max-width: 43rem; margin-inline: auto; }
+.dribble-grid { grid-template-columns: 1fr; max-width: 22rem; margin-inline: auto; }
 .media-preview { position: relative; display: block; border-radius: 8px; cursor: zoom-in; }
 .media-preview::after {
   content: "";
@@ -78,6 +78,7 @@ footer a:hover { color: var(--accent-ink); }
   background: #151714c9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
   pointer-events: none;
 }
+.task-grid .media-preview::after { left: .6rem; right: auto; }
 @media (hover: hover) {
   .media-preview:not(:hover):not(:focus-visible)::after { opacity: 0; }
 }
